@@ -35,14 +35,17 @@ BUYING A CAR
   in garage-data.js and add status: "operational".
 
 EMPLOYER PORTFOLIO
-  Contact links         ksan-config.js, the portfolio block. Anything there is public
+  Name, phone, email    the first lines of src/portfolio_page.py. They also appear in
+                        portfolio.html, portfolio-resume.html and the four work- pages
   Words, resume, skills src/portfolio_page.py, then build, then src/portfolio_pdf.py
   Grades                FINALS in src/academics.js, then build
+  Line under the name   TITLE and SINCE in src/portfolio_page.py. It says "AME-E pathway"
+                        because the licence isn't issued yet; change it the day it is
   Harness, headset      src/work_pages.py
-  Pictures              portfolio/   replace harness.webp or tester.webp with a real
-                        photo of the same name and shape (16:10). Change the caption
-                        under it in src/work_pages.py too
-  Link to one tab       portfolio.html#projects, #grades, #skills or #resume
+  Moving figures        src/portfolio-gl.js draws them from points: jet, gear, radar, harness,
+                        headset, globe, board, turbine, airliner, signal
+  Link to a section     portfolio.html#profile, #majin, #radar, #harness, #headset, #skills,
+                        #training, #resume, #contact
 
 JOURNAL LOCK
   It uses the same name and password as the site and locks again when you
@@ -64,7 +67,8 @@ CHANGING THE CODE
     Tabs                 NAV and CAREER in src/build.py (the Lounge has its own
                          copy in apps/casino/index.html)
     Home                 src/home.js (menu), src/home-gl.js (the scene and its shapes)
-    Gaming               src/gaming.js (blades, icons), src/avatar.js
+    Gaming               src/gaming.js (gamercard, games, records), src/avatar.js
+    Sign-in              src/entrance.js, src/css/entrance.css
     Car drawings         CARS in src/car-sketch.js, in millimetres
     Journal              src/journal.js, src/css/journal.css
     Tools page groups    GROUPS in src/os.16.js

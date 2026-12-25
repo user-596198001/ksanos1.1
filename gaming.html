@@ -17,8 +17,9 @@
   <meta name="apple-mobile-web-app-title" content="KSAN">
   <script>try{if(sessionStorage.getItem('archive-auth')!=='1')location.replace('index.html');if(/[?&]embed=1/.test(location.search))document.documentElement.dataset.embed='1';var d=document.documentElement,L=localStorage,t=L.getItem('archive-theme'),s=JSON.parse(localStorage.getItem('ksan.settings')||'{}');if(L.getItem('ksan.v9')!=='2'){L.setItem('archive-theme',t='dark');L.setItem('ksan.v9','2')}d.dataset.theme=t==='light'?t:'dark';if(s.accent&&(s.v9||s.accent!=='orange'))d.dataset.accent=s.accent;if(s.v9&&s.wallpaper&&s.wallpaper!=='auto')d.dataset.wall=s.wallpaper;if(s.motion==='reduce')d.dataset.motion='reduce'}catch(e){}</script>
   <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="gaming.css">
+  <link rel="stylesheet" href="style.css?v=6504df0a">
+  <link rel="stylesheet" href="gaming.css?v=69dd9c4d">
+<script src="motion.js?v=526de5ac"></script>
 </head>
 <body class="ed">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -50,11 +51,14 @@
   </header>
 
   <main id="main" class="pg gm-main">
-    <section class="gz" data-gaming>
-      <nav class="gz-n" data-gn aria-label="Blades"></nav>
-      <div data-blades></div>
-      <canvas class="gz-av" data-av aria-label="Your avatar. Drag to turn it."></canvas>
-      <div class="gz-f"><button type="button" data-snd aria-pressed="false">Sound off</button><span>Arrows move, Enter plays, Q and E change blade</span><b data-gt></b></div>
+    <section class="gh" data-gaming>
+      <aside class="gc-w"><div class="gc" data-card>
+        <form class="gc-n" data-name><input name="n" maxlength="16" aria-label="Your name" spellcheck="false"><input name="m" maxlength="60" placeholder="Add a line about you" aria-label="Your line"></form>
+        <canvas class="gc-av" data-av aria-label="Your avatar. Drag to turn it."></canvas>
+        <div class="gc-l"><b data-lv></b><p>Level<small data-lt></small><i><i data-lp></i></i></p></div>
+        <div class="gc-s" data-cs></div>
+      </div><div class="gc-f"><div data-cc role="group" aria-label="Card colour"></div><button type="button" data-snd aria-pressed="false">Sound off</button></div></aside>
+      <div class="gh-m"><nav class="gh-t" data-gn role="tablist" aria-label="Gaming"></nav><div class="gh-c" data-panes></div></div>
       <div class="gm-run" data-run hidden><header><b data-rn></b><button type="button" class="btn small" data-rx>Close</button></header><iframe title="Emulator" data-rf sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-downloads" allow="gamepad; fullscreen; autoplay"></iframe></div>
     </section>
 </main>
@@ -66,12 +70,12 @@
     <span class="taskbar-right" data-uptime>session 00:00:00</span>
   </footer>
 
-  <script src="store.js"></script>
-  <script src="script.js"></script>
-  <script src="ksan-config.js" defer></script>
-  <script src="emulators.js" defer></script>
-  <script src="avatar.js" defer></script>
-  <script src="gaming.js" defer></script>
-  <script src="osrs.js" defer></script>
+  <script src="store.js?v=4df4990b"></script>
+  <script src="script.js?v=aebaccfd"></script>
+  <script src="ksan-config.js?v=14ee259c" defer></script>
+  <script src="emulators.js?v=5a54dc83" defer></script>
+  <script src="avatar.js?v=46202d2e" defer></script>
+  <script src="gaming.js?v=046ee58d" defer></script>
+  <script src="osrs.js?v=96981333" defer></script>
 </body>
 </html>

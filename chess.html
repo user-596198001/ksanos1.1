@@ -11,8 +11,8 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="games.css">
+  <link rel="stylesheet" href="style.css?v=6504df0a">
+  <link rel="stylesheet" href="games.css?v=96ded2cf">
   <style>
     html, body { height: 100%; } body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--sans); display: flex; flex-direction: column; }
     .cp-top { display: flex; align-items: center; gap: 12px; padding: 12px 18px; border-bottom: 1px solid var(--line); }
@@ -21,12 +21,13 @@
     .cp-top span { color: var(--muted); font: 12px var(--mono); } .cp-top .cp-r { margin-left: auto; font-size: 13px; color: var(--muted); }
     main { flex: 1; min-height: 0; overflow: auto; } main > .kchess { max-width: 1100px; margin: 0 auto; }
   </style>
+<script src="motion.js?v=526de5ac"></script>
 </head>
 <body>
   <header class="cp-top"><a class="cp-brand" href="index.html"><span class="cp-mark" aria-hidden="true"></span>KSAN</a><span>/ chess</span><a class="cp-r" href="index.html">Sign in ↗</a></header>
   <main id="chess" aria-label="Chess"></main>
-  <script src="store.js"></script>
-  <script src="chess.js"></script>
+  <script src="store.js?v=4df4990b"></script>
+  <script src="chess.js?v=e50ec091"></script>
   <script>window.KSANChess(document.getElementById('chess'), { shareBase: location.href.replace(/[#?].*$/, '') });</script>
 </body>
 </html>

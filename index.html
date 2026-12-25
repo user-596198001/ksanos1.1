@@ -17,8 +17,9 @@
   <meta name="apple-mobile-web-app-title" content="KSAN">
   <script>try{var d=document.documentElement,L=localStorage,t=L.getItem('archive-theme'),s=JSON.parse(localStorage.getItem('ksan.settings')||'{}');if(L.getItem('ksan.v9')!=='2'){L.setItem('archive-theme',t='dark');L.setItem('ksan.v9','2')}d.dataset.theme='dark';d.dataset.lock='1';if(s.accent&&(s.v9||s.accent!=='orange'))d.dataset.accent=s.accent;if(s.v9&&s.wallpaper&&s.wallpaper!=='auto')d.dataset.wall=s.wallpaper;if(s.motion==='reduce')d.dataset.motion='reduce'}catch(e){}</script>
   <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="entrance.css">
+  <link rel="stylesheet" href="style.css?v=6504df0a">
+  <link rel="stylesheet" href="entrance.css?v=fbebafd6">
+<script src="motion.js?v=526de5ac"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -36,13 +37,17 @@
   </header>
 
   
-  <main id="main" class="bios"><form class="ent-card" data-signin autocomplete="off" novalidate>
-    <h1>KSAN 12.1</h1>
-    <label>login: <input name="username" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" required></label>
-    <label>password: <input name="password" type="password" autocomplete="off" maxlength="128" required></label>
-    <p class="signin-msg" data-msg aria-live="polite"></p><button type="submit" class="sr-only">Sign in</button>
-    <a href="portfolio.html">employers: portfolio</a>
-  </form></main>
+  <canvas class="scope" data-scope aria-hidden="true"></canvas>
+  <main id="main" class="bus">
+    <h1>KSAN</h1>
+    <a class="empl" href="portfolio.html"><b>Employers</b>View the portfolio</a>
+    <form class="ent-card" data-signin autocomplete="off" novalidate>
+      <label>login <input name="username" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" required></label>
+      <label>password <input name="password" type="password" autocomplete="off" maxlength="128" required></label>
+      <div class="row"><button type="submit">Sign in</button><p class="signin-msg" data-msg aria-live="polite"></p></div>
+    </form>
+    <div class="log" aria-hidden="true"><p>ARINC 429, simulated flight</p><div data-bus></div></div>
+  </main>
 
 
   <!-- ================= TASKBAR ================= -->
@@ -52,8 +57,8 @@
     <span class="taskbar-right" data-uptime>session 00:00:00</span>
   </footer>
 
-  <script src="store.js"></script>
-  <script src="script.js"></script>
-  <script src="entrance.js" defer></script>
+  <script src="store.js?v=4df4990b"></script>
+  <script src="script.js?v=aebaccfd"></script>
+  <script src="entrance.js?v=f8319976" defer></script>
 </body>
 </html>

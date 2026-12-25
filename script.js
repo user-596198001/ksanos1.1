@@ -93,10 +93,10 @@
       Promise.all([sha256(u), sha256(p)]).then(function (h) {
         if (h[0] === USER_HASH && h[1] === PASS_HASH) {
           try { sessionStorage.setItem('archive-auth', '1'); } catch (err) {}
-          msg.textContent = 'access granted';
-          setTimeout(window.KSANAuth.enter, 350);
+          msg.textContent = 'access granted'; form.dispatchEvent(new CustomEvent('ksan:granted'));
+          setTimeout(window.KSANAuth.enter, matchMedia('(prefers-reduced-motion: reduce)').matches ? 300 : 980);
         } else {
-          msg.textContent = 'access denied';
+          msg.textContent = 'access denied'; form.dispatchEvent(new CustomEvent('ksan:denied'));
           form.password.value = '';
           form.password.focus();
           box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');

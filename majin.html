@@ -17,8 +17,9 @@
   <meta name="apple-mobile-web-app-title" content="KSAN">
   <script>try{if(sessionStorage.getItem('archive-auth')!=='1')location.replace('index.html');if(/[?&]embed=1/.test(location.search))document.documentElement.dataset.embed='1';var d=document.documentElement,L=localStorage,t=L.getItem('archive-theme'),s=JSON.parse(localStorage.getItem('ksan.settings')||'{}');if(L.getItem('ksan.v9')!=='2'){L.setItem('archive-theme',t='dark');L.setItem('ksan.v9','2')}d.dataset.theme='dark';d.dataset.lock='1';if(s.accent&&(s.v9||s.accent!=='orange'))d.dataset.accent=s.accent;if(s.v9&&s.wallpaper&&s.wallpaper!=='auto')d.dataset.wall=s.wallpaper;if(s.motion==='reduce')d.dataset.motion='reduce'}catch(e){}</script>
   <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="majin.css">
+  <link rel="stylesheet" href="style.css?v=6504df0a">
+  <link rel="stylesheet" href="majin.css?v=84c1bbe1">
+<script src="motion.js?v=526de5ac"></script>
 </head>
 <body class="ed">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -56,8 +57,8 @@
     <header class="mj-top"><div><h1>M.A.J.I.N CB</h1><p>Monitoring &amp; Actuation Joint Interface Control Board</p></div><p class="mj-won"><b>1st place</b> DIGI 236, SAIT, December 2026</p></header>
 
     <section class="mj-lede">
-      <div><h2>What it is</h2><p>A working landing gear system for a 3D-printed F-22. Move the lever and three servos lower the legs. Six lamps, a touch screen and a phone page then show whether the gear is really down, still moving, or unsafe.</p></div>
-      <div><h2>Why it matters</h2><p>From the cockpit you can't see the wheels, so the lamps have to be right. Here a main leg only gets its green once it has travelled all the way and pressed its own switch. If a switch is missing or a fault is set, red flashes. The screen and phone can show the gear, but only one board can move it.</p></div>
+      <div><h2>What it is</h2><p>A landing gear control, indication and warning system on an F-22 scale model. Three servos drive the legs from a single lever. Six lamps, a touch display and a Wi-Fi page report the gear as up, in transit, down and locked, or unsafe.</p></div>
+      <div><h2>Why it matters</h2><p>A crew can't see the wheels, so indication has to be earned. A main leg shows green only after full commanded travel and confirmation from its own position switch. Any missing switch or active fault flashes red. Displays may report the gear, but only one board has authority to move it.</p></div>
     </section>
     <nav class="mj-jump" aria-label="On this page"><a href="#sim">Try it</a><a href="#how">How it works</a><a href="#logic">The logic</a><a href="#design">Sketches and 3D</a><a href="#files">Documents and files</a><a href="#tests">Tests</a><a href="#code">Firmware</a></nav>
     <section class="mj-bench" id="sim" aria-label="Virtual bench" data-bench>
@@ -182,9 +183,9 @@
     <span class="taskbar-right" data-uptime>session 00:00:00</span>
   </footer>
 
-  <script src="store.js"></script>
-  <script src="script.js"></script>
-  <script src="majin.js" defer></script>
-  <script src="majin-page.js" defer></script>
+  <script src="store.js?v=4df4990b"></script>
+  <script src="script.js?v=aebaccfd"></script>
+  <script src="majin.js?v=6ed55918" defer></script>
+  <script src="majin-page.js?v=63952696" defer></script>
 </body>
 </html>

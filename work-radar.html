@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-jcvARMYU487BjQPGzdeIgotq7QsDETO+2LsoqROQBYA='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://i.ytimg.com; media-src 'self' data: blob:; connect-src 'self' data: blob:; frame-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'self'; object-src 'self' blob:">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="ESP32 SWEEPING RADAR WITH WIFI DASHBOARD: project record by Khalid Abdalla, avionics.">
+  <meta name="theme-color" content="#0f0d0a">
+  <meta property="og:title" content="ESP32 SWEEPING RADAR WITH WIFI DASHBOARD | Khalid Abdalla">
+  <meta property="og:description" content="ESP32 SWEEPING RADAR WITH WIFI DASHBOARD: project record by Khalid Abdalla, avionics.">
+  <meta property="og:type" content="website">
+  <title>ESP32 SWEEPING RADAR WITH WIFI DASHBOARD | Khalid Abdalla</title>
+  <link rel="icon" type="image/svg+xml" href="portfolio-icon.svg">
+  <link rel="stylesheet" href="style.css?v=6504df0a">
+  <link rel="stylesheet" href="majin.css?v=84c1bbe1">
+  <link rel="stylesheet" href="radar.css?v=0ec9c80b">
+  <link rel="stylesheet" href="work.css?v=196c9ebc">
+  <link rel="stylesheet" href="portfolio.css?v=a5d1148c">
+<script src="motion.js?v=526de5ac" data-public></script>
+</head>
+<body class="work">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar" data-bar><button type="button" class="menu" data-menu aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Portfolio"><a href="portfolio.html#top">Overview</a><a href="portfolio.html#majin" aria-current="true">Projects</a><a href="portfolio.html#skills">Skills</a><a href="portfolio.html#resume">Resume</a></nav>
+<a class="me" href="portfolio.html#top">Khalid Abdalla</a><p class="reach"><a href="tel:+14031234567">+1 403 1234567</a><a href="mailto:ks@596198001.xyz">ks@596198001.xyz</a></p></header>
+<main id="main" class="sheet">
+  <div class="mj rd" data-rd>
+    <header class="mj-top"><div><h1>ESP32 SWEEPING RADAR WITH WIFI DASHBOARD</h1><p>Ultrasonic radar with a buzzer and its own Wi-Fi dashboard</p></div><p class="mj-won"><b>Complete</b> December 2026</p></header>
+    <section class="mj-lede">
+      <div><h2>What it is</h2><p>A servo sweeps an ultrasonic sensor from 15° to 165° and back, with an aural alert that quickens as a target closes. The ESP32 hosts its own Wi-Fi network and a live radar display, so any phone can monitor it with no router and no app.</p></div>
+      <div><h2>Why it matters</h2><p>It applies the principle behind ground proximity warning: measure, classify the threat by zone, then alert without demanding eyes on a screen. Sweep, ranging and tone each run on their own timer, so no task can delay the warning.</p></div>
+    </section>
+    <nav class="mj-jump" aria-label="On this page"><a href="#sim">Try it</a><a href="#how">How it works</a><a href="#logic">The logic</a><a href="#wiring">Wiring and parts</a><a href="#parts">3D parts</a><a href="#fixes">What went wrong</a><a href="#files">Documents and files</a><a href="#tests">Tests</a><a href="#code">Firmware</a></nav>
+    <section id="sim" class="rd-sim" aria-label="Virtual bench">
+      <div class="rd-b"><canvas data-bench tabindex="0" aria-label="The bench from above. Drag the mug, box or hand. With the keyboard, arrow keys move an object and Enter picks the next one."></canvas>
+        <div class="rd-st"><i data-buzz></i><b data-zone>Clear</b></div>
+        <div class="rd-do"><button type="button" class="btn small" data-put="60">Hand at 60 cm</button><button type="button" class="btn small" data-put="30">30</button><button type="button" class="btn small" data-put="15">15</button><button type="button" class="btn small" data-put="6">6</button><button type="button" class="btn small" data-mute aria-pressed="false">Sound off</button></div></div>
+      <div class="mj-card rd-ser"><h2>Serial monitor</h2><pre class="mj-serial" data-serial></pre></div>
+    </section>
+    <p class="mj-fine">Drag things around. The logic is ported from the firmware, with its real timings. The echoes are simulated.</p>
+    <section class="mj-card rd-dash"><h2>The Wi-Fi dashboard</h2><p class="mj-fine">This is the page the ESP32 serves at 192.168.4.1, fed by the bench above.</p><iframe data-dash title="ESP32 radar dashboard" sandbox="allow-scripts allow-same-origin"></iframe></section>
+
+    <section class="mj-sec" id="how"><h2>How it works</h2><table class="mj-spec">
+      <tr><th>Sweep</th><td>1° every 20 ms, so one pass takes 3 seconds. Inside 10 cm it stops and holds on the target.</td></tr>
+      <tr><th>Ping</th><td>Every 60 ms the ESP32 sends a 10 µs pulse and times the echo. Distance in cm is the time in µs divided by 58, because the sound goes there and back.</td></tr>
+      <tr><th>Clean up</th><td>It uses the middle of the last three readings, so one bad echo can't set it off. A zone only lets go after you move 2 cm back out, so it doesn't chatter at the edges.</td></tr>
+      <tr><th>Beep</th><td>A 2,500 Hz tone. Slow is 60 ms on and 250 ms off. Fast is 60 on and 60 off. Under 10 cm it stays on.</td></tr>
+      <tr><th>Dashboard</th><td>The page asks for new data four times a second: angle, distance, zone, closest object, sweeps, pings, echo rate and time in each zone.</td></tr></table></section>
+
+    <section class="mj-sec" id="logic"><h2>The Boolean logic</h2><p class="mj-lead">Three yes-or-no questions about one distance. Move the slider and watch which one wins.</p>
+      <div class="mj-log"><div class="mj-card"><label class="rd-sl"><span>Distance <b data-cmv></b></span><input type="range" min="2" max="80" value="30" data-cm></label>
+        <ul class="rd-in"><li><b data-v="f"></b><span><i>F</i> within 40 cm</span></li><li><b data-v="m"></b><span><i>M</i> within 20 cm</span></li><li><b data-v="n"></b><span><i>N</i> within 10 cm</span></li></ul></div>
+        <div class="mj-card"><h3>The equations</h3><ul class="rd-eq" data-eq></ul><p class="mj-fine">A bar means NOT and a dot means AND. Anything within 10 cm is also within 20 and 40, so N turns off the slower beeps.</p></div>
+        <div class="mj-card w"><h3>Truth table</h3><table class="mj-tt"><tr><th>F</th><th>M</th><th>N</th><th>Distance</th><th>Buzzer</th></tr><tr data-row="000"><td>0</td><td>0</td><td>0</td><td>Farther than 40 cm</td><td class="g">Silent</td></tr><tr data-row="100"><td>1</td><td>0</td><td>0</td><td>20 to 40 cm</td><td class="y">Slow beep</td></tr><tr data-row="110"><td>1</td><td>1</td><td>0</td><td>10 to 20 cm</td><td class="o">Fast beep</td></tr><tr data-row="111"><td>1</td><td>1</td><td>1</td><td>10 cm or closer</td><td class="r">Steady tone</td></tr></table><p class="mj-fine">The other four combinations can't happen: nothing is within 10 cm but not within 20.</p></div></div></section>
+
+    <section class="mj-sec" id="wiring"><h2>Wiring and parts</h2><a class="rd-w" href="radar/radar-wiring.svg" target="_blank" rel="noopener"><img src="radar/radar-wiring.svg" width="1000" height="560" alt="Wiring: sensor, servo and buzzer driver on a 5 volt bench supply rail, with a divider between the sensor's echo pin and GPIO26" loading="lazy"></a>
+      <p class="mj-lead rd-p">The sensor answers with 5 V, and an ESP32 pin can only take 3.3 V. Two resistors fix that: 5 V × 2 kΩ ÷ (1 kΩ + 2 kΩ) = 3.3 V.</p>
+      <div class="rd-two"><table class="mj-spec"><tr><th>Sensor Trig</th><td>GPIO27</td></tr><tr><th>Sensor Echo</th><td>Divider (R1, R2), middle to GPIO26</td></tr><tr><th>Servo signal</th><td>GPIO13</td></tr><tr><th>Buzzer driver</th><td>GPIO25 through R3 to Q1</td></tr><tr><th>5 V rail</th><td>Bench supply only. VIN on the ESP32 is not connected</td></tr><tr><th>Ground</th><td>All grounds joined</td></tr></table><table class="mj-spec rd-pt"><tr><th>ESP32 DevKit</th><td>1</td><td>Runs the program and the dashboard</td></tr><tr><th>HC-SR04 ultrasonic sensor</th><td>1</td><td>Measures distance with sound</td></tr><tr><th>SG90 servo</th><td>1</td><td>Turns the sensor left and right</td></tr><tr><th>Passive buzzer</th><td>1</td><td>Beeps</td></tr><tr><th>2N2222 transistor</th><td>1</td><td>Switches the buzzer</td></tr><tr><th>1 kΩ resistor</th><td>2</td><td>R1 in the divider, R3 on the transistor base</td></tr><tr><th>2 kΩ resistor</th><td>1</td><td>R2 in the divider</td></tr><tr><th>Half-size breadboard and jumpers</th><td>1 set</td><td>Holds and joins the parts</td></tr><tr><th>Bench supply, 5.0 V</th><td>1</td><td>Feeds the sensor, servo and buzzer</td></tr><tr><th>3D-printed parts</th><td>1 set</td><td>Box, lid, breadboard riser, sensor mount, screw washer</td></tr></table></div></section>
+
+    <section class="mj-sec" id="parts"><h2>The 3D-printed parts</h2><div class="st3" data-stl><canvas tabindex="0" aria-label="3D view of the chosen part. Drag to turn it, or use the arrow keys."></canvas><div><button type="button" class="btn small" data-part="Radar_Enclosure_Base.stl" data-say="Holds the breadboard, with a slot for the USB cable." aria-pressed="false">Box</button><button type="button" class="btn small" data-part="Radar_Enclosure_Lid.stl" data-say="Cut-outs for the servo, and holes to let the buzzer out." aria-pressed="false">Lid</button><button type="button" class="btn small" data-part="Sensor_Mount_v2.stl" data-say="Version 2. The sensor loads from the back." aria-pressed="false">Sensor mount</button><button type="button" class="btn small" data-part="Breadboard_Riser.stl" data-say="Lifts the board so the USB port lines up with the hole." aria-pressed="false">Riser</button><button type="button" class="btn small" data-part="Servo_Screw_Washer.stl" data-say="Goes under the servo screw." aria-pressed="false">Washer</button></div><p data-size aria-live="polite"></p></div><p class="mj-fine">The production print files. Drag to turn them.</p></section>
+
+    <section class="mj-sec" id="fixes"><h2>What went wrong, and the fix</h2><table class="mj-spec rd-fx"><tr><th>The buzzer only clicked</th><td>It is a passive buzzer, so holding the pin on gives one click. The code now switches the pin 2,500 times a second to make the tone.</td></tr><tr><th>The faster version went silent</th><td>It timed the echo with an interrupt, and the readings never arrived. It went back to pulseIn with a 12 ms limit.</td></tr><tr><th>The sweep stopped for every beep</th><td>The first code waited while it beeped. Servo, sensor and buzzer now run on their own timers, so the sweep keeps moving.</td></tr><tr><th>The servo could reset the ESP32</th><td>Power is split: USB for the ESP32, the bench supply for everything else, with the grounds joined.</td></tr><tr><th>The sensor would not fit its mount</th><td>The round cans were in the way. Version 2 of the mount loads from the back.</td></tr><tr><th>The USB port sat too low</th><td>A riser lifts the breadboard to line it up with the hole in the box.</td></tr></table></section>
+
+    <section class="mj-sec" id="files"><h2>Documents and files</h2><table class="mj-files">
+      <tr><th scope="row"><a href="radar/ESP32-radar-technical-document.pdf" target="_blank" rel="noopener">Technical document</a><small>Purpose, parts, wiring, logic, fixes, checks and the full code.</small></th><td>PDF</td><td>62 KB</td><td><a href="radar/ESP32-radar-technical-document.pdf" download>Download</a></td></tr>
+      <tr><th scope="row"><a href="radar/ESP32-radar-firmware.zip" download>Firmware, both versions</a><small>Set your own Wi-Fi password before flashing. Needs the ESP32Servo library.</small></th><td>ZIP, 2 sketches</td><td>6 KB</td><td><a href="radar/ESP32-radar-firmware.zip" download>Download</a></td></tr>
+      <tr><th scope="row"><a href="radar/ESP32-radar-3D-print-files.zip" download>3D print files</a><small>Box, lid, sensor mount, breadboard riser and washer.</small></th><td>ZIP, 5 STL files</td><td>53 KB</td><td><a href="radar/ESP32-radar-3D-print-files.zip" download>Download</a></td></tr>
+      <tr><th scope="row"><a href="radar/radar-wiring.svg" target="_blank" rel="noopener">Wiring diagram</a><small>Every connection, with the divider and the buzzer driver.</small></th><td>SVG</td><td>5 KB</td><td><a href="radar/radar-wiring.svg" download>Download</a></td></tr>
+      <tr><th scope="row"><a href="radar/dashboard.html" target="_blank" rel="noopener">Dashboard page</a><small>The web page stored inside the firmware. On its own it waits for a radar.</small></th><td>HTML</td><td>8 KB</td><td><a href="radar/dashboard.html" download>Download</a></td></tr></table></section>
+
+    <section class="mj-sec" id="tests"><h2>Tests</h2><table class="mj-tests"><tr><th>Check</th><th>Result</th></tr>
+      <tr><td>Buzzer and sweep on the bench, first version</td><td class="g">Working</td></tr>
+      <tr><td>Wi-Fi version on the real hardware, dashboard included</td><td class="g">Working</td></tr>
+      <tr><td>Beep timing, final firmware, simulated</td><td class="g">60 and 250 ms slow, 59 and 61 ms fast, 2,500 Hz tone</td></tr>
+      <tr><td>Sweep while beeping, simulated</td><td class="g">21 to 22 ms between steps, so it doesn't stall</td></tr>
+      <tr><td>Lock-on at 5 cm, simulated</td><td class="g">Holds, then carries on when the target leaves</td></tr>
+      <tr><td>Dashboard on computer and phone widths, simulated data</td><td class="g">No errors</td></tr></table></section>
+    <section class="mj-sec" id="code"><h2>Firmware</h2><p class="mj-fine">The Wi-Fi password is blanked out.</p><div class="mj-code"><div class="mj-ftabs" role="tablist" data-ftabs></div><p class="mj-fmeta" data-fmeta></p><pre data-code></pre></div></section>
+  </div>
+
+<nav class="next" aria-label="More projects"><a href="portfolio.html#majin">All projects</a><a href="work-harness.html"><span>Next project</span>Wiring harness</a></nav></main>
+<footer class="foot"><p>Khalid Abdalla</p><p>Calgary, Alberta</p><p><a href="tel:+14031234567">+1 403 1234567</a></p><p><a href="mailto:ks@596198001.xyz">ks@596198001.xyz</a></p></footer>
+<script src="radar-page.js?v=ea9558f0" defer></script>
+<script src="stl-view.js?v=d15c5218" defer></script>
+<script src="portfolio.js?v=47ac3f75" defer></script>
+</body>
+</html>

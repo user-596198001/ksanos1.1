@@ -7,16 +7,26 @@ Plain HTML, CSS and JavaScript. Works on GitHub Pages or any static host.
 1. **Create a repository.** On github.com: **+ → New repository**, name it
    (e.g. `ksan`), leave it **Public** (Pages on a private repo needs GitHub Pro),
    and don't add a README (this one is included).
-2. **Upload the files, one zip at a time.** GitHub takes 100 files per upload, so
-   KSAN comes as three zips. Unzip each one. In the new repo click **uploading an
-   existing file** (later: **Add file → Upload files**), open the unzipped folder,
-   select **everything inside it** and drag that in. Click **Commit changes** and
-   wait for it to finish before the next one. Order: **1-site**, **2-folders**, **3-source**.
+2. **Upload the files.** Two ways:
+
+   **GitHub Desktop (best).** It takes the whole site at once and can't drop a folder.
+   Install it from desktop.github.com and sign in. **File → Clone repository**, pick the
+   new repo. **Repository → Show in Explorer**, then copy everything from the unzipped
+   `ksan-13-everything` folder into it. Back in GitHub Desktop type a short summary,
+   **Commit to main**, then **Push origin**.
+
+   **In the browser.** GitHub takes 100 files per upload, so use the four numbered zips.
+   Unzip each one, choose **Add file → Upload files**, open the unzipped folder, press
+   **Ctrl+A** and **drag everything in, folders included**. The "choose your files" button
+   can't pick folders. Wait for the list to finish, then **Commit changes**. Repeat for 2, 3 and 4.
+
    `index.html` must end up at the top level of the repo, next to `style.css`.
 3. **Turn on Pages.** **Settings → Pages → Build and deployment**:
    Source **Deploy from a branch**, Branch **main**, folder **/ (root)**, **Save**.
 4. **Wait 1–2 minutes**, refresh the Pages settings, and open the link it shows:
    `https://YOUR-USERNAME.github.io/ksan/`
+5. **Check it.** Open `check.html` on your site. It asks for every file and names
+   any that didn't arrive.
 
 ## Use your own domain (Namecheap)
 
@@ -52,4 +62,4 @@ off this repo.
 
 
 ## Third-party
-Chess analysis uses Stockfish.js 18 (lite, single-threaded), licensed under the GNU GPL v3; the licence text is in `engine/Copying.txt` and the source is at https://github.com/nmrugg/stockfish.js. The Ubuntu font family is loaded from Google Fonts under the Ubuntu Font Licence.
+Chess analysis uses Stockfish.js 18 (lite, single-threaded), licensed under the GNU GPL v3; the licence text is in `engine/Copying.txt` and the source is at https://github.com/nmrugg/stockfish.js. The Ubuntu font family is stored in `fonts/` under the Ubuntu Font Licence.

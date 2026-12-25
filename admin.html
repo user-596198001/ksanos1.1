@@ -17,8 +17,9 @@
   <meta name="apple-mobile-web-app-title" content="KSAN">
   <script>try{if(sessionStorage.getItem('archive-auth')!=='1')location.replace('index.html');if(/[?&]embed=1/.test(location.search))document.documentElement.dataset.embed='1';var d=document.documentElement,L=localStorage,t=L.getItem('archive-theme'),s=JSON.parse(localStorage.getItem('ksan.settings')||'{}');if(L.getItem('ksan.v9')!=='2'){L.setItem('archive-theme',t='dark');L.setItem('ksan.v9','2')}d.dataset.theme=t==='light'?t:'dark';if(s.accent&&(s.v9||s.accent!=='orange'))d.dataset.accent=s.accent;if(s.v9&&s.wallpaper&&s.wallpaper!=='auto')d.dataset.wall=s.wallpaper;if(s.motion==='reduce')d.dataset.motion='reduce'}catch(e){}</script>
   <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="style.css?v=6504df0a">
+  <link rel="stylesheet" href="admin.css?v=9217e1ad">
+<script src="motion.js?v=526de5ac"></script>
 </head>
 <body class="ed">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -73,8 +74,8 @@
     <span class="taskbar-right" data-uptime>session 00:00:00</span>
   </footer>
 
-  <script src="store.js"></script>
-  <script src="script.js"></script>
-  <script src="admin.js" defer></script>
+  <script src="store.js?v=4df4990b"></script>
+  <script src="script.js?v=aebaccfd"></script>
+  <script src="admin.js?v=02f1dc3e" defer></script>
 </body>
 </html>

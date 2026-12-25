@@ -17,8 +17,9 @@
   <meta name="apple-mobile-web-app-title" content="KSAN">
   <script>try{if(sessionStorage.getItem('archive-auth')!=='1')location.replace('index.html');if(/[?&]embed=1/.test(location.search))document.documentElement.dataset.embed='1';var d=document.documentElement,L=localStorage,t=L.getItem('archive-theme'),s=JSON.parse(localStorage.getItem('ksan.settings')||'{}');if(L.getItem('ksan.v9')!=='2'){L.setItem('archive-theme',t='dark');L.setItem('ksan.v9','2')}d.dataset.theme=t==='light'?t:'dark';if(s.accent&&(s.v9||s.accent!=='orange'))d.dataset.accent=s.accent;if(s.v9&&s.wallpaper&&s.wallpaper!=='auto')d.dataset.wall=s.wallpaper;if(s.motion==='reduce')d.dataset.motion='reduce'}catch(e){}</script>
   <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="style.css?v=6504df0a">
+  <link rel="stylesheet" href="home.css?v=e4acb558">
+<script src="motion.js?v=526de5ac"></script>
 </head>
 <body class="ed">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -54,7 +55,7 @@
       <canvas class="xm-gl" data-scene aria-hidden="true"></canvas>
       <div class="xm-clock"><b data-t></b><span data-d></span><span data-z></span></div>
       <div class="xm-x"><div class="xm-cats" role="tablist" aria-label="Sections" data-cats></div><div class="xm-lists" data-lists></div></div>
-      <dl class="xm-hud" data-hud></dl>
+      <p class="xm-find" data-find aria-live="polite"></p><dl class="xm-hud" data-hud></dl>
       <div class="xm-box" data-box role="dialog" aria-label="Panel" hidden></div>
     </section>
 </main>
@@ -66,14 +67,14 @@
     <span class="taskbar-right" data-uptime>session 00:00:00</span>
   </footer>
 
-  <script src="store.js"></script>
-  <script src="script.js"></script>
-  <script src="ksan-config.js" defer></script>
-  <script src="garage-data.js" defer></script>
-  <script src="os-data.js" defer></script>
-  <script src="journal-data.js" defer></script>
-  <script src="car-sketch.js" defer></script>
-  <script src="home-gl.js" defer></script>
-  <script src="home.js" defer></script>
+  <script src="store.js?v=4df4990b"></script>
+  <script src="script.js?v=aebaccfd"></script>
+  <script src="ksan-config.js?v=14ee259c" defer></script>
+  <script src="garage-data.js?v=d69506fd" defer></script>
+  <script src="os-data.js?v=0de86f4f" defer></script>
+  <script src="journal-data.js?v=cf87f870" defer></script>
+  <script src="car-sketch.js?v=d75be825" defer></script>
+  <script src="home-gl.js?v=2960dbc6" defer></script>
+  <script src="home.js?v=9f53c20d" defer></script>
 </body>
 </html>
