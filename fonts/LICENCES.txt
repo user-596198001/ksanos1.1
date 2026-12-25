@@ -1,0 +1,4 @@
+Geist, Geist Mono: Copyright 2024 The Geist Project Authors, https://github.com/vercel/geist-font. SIL Open Font License 1.1, https://openfontlicense.org
+Caveat: Copyright 2014 The Caveat Project Authors, https://github.com/googlefonts/caveat. SIL Open Font License 1.1, https://openfontlicense.org
+Ubuntu, Ubuntu Mono: Copyright 2010, 2011 Canonical Ltd. Ubuntu Font Licence 1.0, https://ubuntu.com/legal/font-licence
+Archivo (inside portfolio.css): Copyright 2020 The Archivo Project Authors, https://github.com/Omnibus-Type/Archivo. SIL Open Font License 1.1, https://openfontlicense.org
