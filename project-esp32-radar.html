@@ -17,10 +17,10 @@
   <meta name="apple-mobile-web-app-title" content="KSAN">
   <script>try{if(sessionStorage.getItem('archive-auth')!=='1')location.replace('index.html');if(/[?&]embed=1/.test(location.search))document.documentElement.dataset.embed='1';var d=document.documentElement,L=localStorage,t=L.getItem('archive-theme'),s=JSON.parse(localStorage.getItem('ksan.settings')||'{}');if(L.getItem('ksan.v9')!=='2'){L.setItem('archive-theme',t='dark');L.setItem('ksan.v9','2')}d.dataset.theme=t==='light'?t:'dark';if(s.accent&&(s.v9||s.accent!=='orange'))d.dataset.accent=s.accent;if(s.v9&&s.wallpaper&&s.wallpaper!=='auto')d.dataset.wall=s.wallpaper;if(s.motion==='reduce')d.dataset.motion='reduce'}catch(e){}</script>
   <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="majin.css">
-  <link rel="stylesheet" href="radar.css">
-  <link rel="stylesheet" href="work.css">
+  <link rel="stylesheet" href="style.css?v=6504df0a">
+  <link rel="stylesheet" href="majin.css?v=84c1bbe1">
+  <link rel="stylesheet" href="radar.css?v=0ec9c80b">
+  <link rel="stylesheet" href="work.css?v=cf8591a2">
 </head>
 <body class="ed">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -57,8 +57,8 @@
   <div class="mj rd" data-rd>
     <header class="mj-top"><div><h1>ESP32 sweeping radar</h1><p>Ultrasonic radar with a buzzer and its own Wi-Fi dashboard</p></div><p class="mj-won"><b>Complete</b> December 2026</p></header>
     <section class="mj-lede">
-      <div><h2>What it is</h2><p>A servo turns an ultrasonic sensor from 15° to 165° and back. The closer something gets, the faster the buzzer beeps. The ESP32 also makes its own Wi-Fi network, so a phone can open a live radar screen with no router and no app.</p></div>
-      <div><h2>Why it matters</h2><p>It's the idea behind a parking sensor or a ground proximity warning: measure, decide which zone you're in, then warn in a way nobody has to look at. The hard part was doing three jobs at once. The sweep, the sensor and the sound each keep their own time.</p></div>
+      <div><h2>What it is</h2><p>A servo sweeps an ultrasonic sensor from 15° to 165° and back, with an aural alert that quickens as a target closes. The ESP32 hosts its own Wi-Fi network and a live radar display, so any phone can monitor it with no router and no app.</p></div>
+      <div><h2>Why it matters</h2><p>It applies the principle behind ground proximity warning: measure, classify the threat by zone, then alert without demanding eyes on a screen. Sweep, ranging and tone each run on their own timer, so no task can delay the warning.</p></div>
     </section>
     <nav class="mj-jump" aria-label="On this page"><a href="#sim">Try it</a><a href="#how">How it works</a><a href="#logic">The logic</a><a href="#wiring">Wiring and parts</a><a href="#parts">3D parts</a><a href="#fixes">What went wrong</a><a href="#files">Documents and files</a><a href="#tests">Tests</a><a href="#code">Firmware</a></nav>
     <section id="sim" class="rd-sim" aria-label="Virtual bench">
@@ -87,7 +87,7 @@
       <p class="mj-lead rd-p">The sensor answers with 5 V, and an ESP32 pin can only take 3.3 V. Two resistors fix that: 5 V × 2 kΩ ÷ (1 kΩ + 2 kΩ) = 3.3 V.</p>
       <div class="rd-two"><table class="mj-spec"><tr><th>Sensor Trig</th><td>GPIO27</td></tr><tr><th>Sensor Echo</th><td>Divider (R1, R2), middle to GPIO26</td></tr><tr><th>Servo signal</th><td>GPIO13</td></tr><tr><th>Buzzer driver</th><td>GPIO25 through R3 to Q1</td></tr><tr><th>5 V rail</th><td>Bench supply only. VIN on the ESP32 is not connected</td></tr><tr><th>Ground</th><td>All grounds joined</td></tr></table><table class="mj-spec rd-pt"><tr><th>ESP32 DevKit</th><td>1</td><td>Runs the program and the dashboard</td></tr><tr><th>HC-SR04 ultrasonic sensor</th><td>1</td><td>Measures distance with sound</td></tr><tr><th>SG90 servo</th><td>1</td><td>Turns the sensor left and right</td></tr><tr><th>Passive buzzer</th><td>1</td><td>Beeps</td></tr><tr><th>2N2222 transistor</th><td>1</td><td>Switches the buzzer</td></tr><tr><th>1 kΩ resistor</th><td>2</td><td>R1 in the divider, R3 on the transistor base</td></tr><tr><th>2 kΩ resistor</th><td>1</td><td>R2 in the divider</td></tr><tr><th>Half-size breadboard and jumpers</th><td>1 set</td><td>Holds and joins the parts</td></tr><tr><th>Bench supply, 5.0 V</th><td>1</td><td>Feeds the sensor, servo and buzzer</td></tr><tr><th>3D-printed parts</th><td>1 set</td><td>Box, lid, breadboard riser, sensor mount, screw washer</td></tr></table></div></section>
 
-    <section class="mj-sec" id="parts"><h2>The 3D-printed parts</h2><div class="st3" data-stl><canvas tabindex="0" aria-label="3D view of the chosen part. Drag to turn it, or use the arrow keys."></canvas><div><button type="button" class="btn small" data-part="Radar_Enclosure_Base.stl" data-say="Holds the breadboard, with a slot for the USB cable." aria-pressed="false">Box</button><button type="button" class="btn small" data-part="Radar_Enclosure_Lid.stl" data-say="Cut-outs for the servo, and holes to let the buzzer out." aria-pressed="false">Lid</button><button type="button" class="btn small" data-part="Sensor_Mount_v2.stl" data-say="Version 2. The sensor loads from the back." aria-pressed="false">Sensor mount</button><button type="button" class="btn small" data-part="Breadboard_Riser.stl" data-say="Lifts the board so the USB port lines up with the hole." aria-pressed="false">Riser</button><button type="button" class="btn small" data-part="Servo_Screw_Washer.stl" data-say="Goes under the servo screw." aria-pressed="false">Washer</button></div><p data-size aria-live="polite"></p></div><p class="mj-fine">These are the files I printed. Drag to turn them.</p></section>
+    <section class="mj-sec" id="parts"><h2>The 3D-printed parts</h2><div class="st3" data-stl><canvas tabindex="0" aria-label="3D view of the chosen part. Drag to turn it, or use the arrow keys."></canvas><div><button type="button" class="btn small" data-part="Radar_Enclosure_Base.stl" data-say="Holds the breadboard, with a slot for the USB cable." aria-pressed="false">Box</button><button type="button" class="btn small" data-part="Radar_Enclosure_Lid.stl" data-say="Cut-outs for the servo, and holes to let the buzzer out." aria-pressed="false">Lid</button><button type="button" class="btn small" data-part="Sensor_Mount_v2.stl" data-say="Version 2. The sensor loads from the back." aria-pressed="false">Sensor mount</button><button type="button" class="btn small" data-part="Breadboard_Riser.stl" data-say="Lifts the board so the USB port lines up with the hole." aria-pressed="false">Riser</button><button type="button" class="btn small" data-part="Servo_Screw_Washer.stl" data-say="Goes under the servo screw." aria-pressed="false">Washer</button></div><p data-size aria-live="polite"></p></div><p class="mj-fine">The production print files. Drag to turn them.</p></section>
 
     <section class="mj-sec" id="fixes"><h2>What went wrong, and the fix</h2><table class="mj-spec rd-fx"><tr><th>The buzzer only clicked</th><td>It is a passive buzzer, so holding the pin on gives one click. The code now switches the pin 2,500 times a second to make the tone.</td></tr><tr><th>The faster version went silent</th><td>It timed the echo with an interrupt, and the readings never arrived. It went back to pulseIn with a 12 ms limit.</td></tr><tr><th>The sweep stopped for every beep</th><td>The first code waited while it beeped. Servo, sensor and buzzer now run on their own timers, so the sweep keeps moving.</td></tr><tr><th>The servo could reset the ESP32</th><td>Power is split: USB for the ESP32, the bench supply for everything else, with the grounds joined.</td></tr><tr><th>The sensor would not fit its mount</th><td>The round cans were in the way. Version 2 of the mount loads from the back.</td></tr><tr><th>The USB port sat too low</th><td>A riser lifts the breadboard to line it up with the hole in the box.</td></tr></table></section>
 
@@ -116,9 +116,9 @@
     <span class="taskbar-right" data-uptime>session 00:00:00</span>
   </footer>
 
-  <script src="store.js"></script>
-  <script src="script.js"></script>
-  <script src="radar-page.js" defer></script>
-  <script src="stl-view.js" defer></script>
+  <script src="store.js?v=4df4990b"></script>
+  <script src="script.js?v=aebaccfd"></script>
+  <script src="radar-page.js?v=ea9558f0" defer></script>
+  <script src="stl-view.js?v=d15c5218" defer></script>
 </body>
 </html>

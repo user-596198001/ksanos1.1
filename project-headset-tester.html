@@ -17,9 +17,9 @@
   <meta name="apple-mobile-web-app-title" content="KSAN">
   <script>try{if(sessionStorage.getItem('archive-auth')!=='1')location.replace('index.html');if(/[?&]embed=1/.test(location.search))document.documentElement.dataset.embed='1';var d=document.documentElement,L=localStorage,t=L.getItem('archive-theme'),s=JSON.parse(localStorage.getItem('ksan.settings')||'{}');if(L.getItem('ksan.v9')!=='2'){L.setItem('archive-theme',t='dark');L.setItem('ksan.v9','2')}d.dataset.theme=t==='light'?t:'dark';if(s.accent&&(s.v9||s.accent!=='orange'))d.dataset.accent=s.accent;if(s.v9&&s.wallpaper&&s.wallpaper!=='auto')d.dataset.wall=s.wallpaper;if(s.motion==='reduce')d.dataset.motion='reduce'}catch(e){}</script>
   <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="majin.css">
-  <link rel="stylesheet" href="work.css">
+  <link rel="stylesheet" href="style.css?v=6504df0a">
+  <link rel="stylesheet" href="majin.css?v=84c1bbe1">
+  <link rel="stylesheet" href="work.css?v=cf8591a2">
 </head>
 <body class="ed">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -54,11 +54,11 @@
 
   <main id="main" class="pg mj-page">
   <div class="mj wk" data-hst>
-    <header class="mj-top"><div><h1>Aircraft headset tester</h1><p>Soldered and wired by hand from a wiring diagram</p></div><p class="mj-won"><b>Complete</b> SAIT, 2026</p></header>
-    <img class="wk-hero" src="portfolio/tester.webp" width="1620" height="1012" alt="Rendered illustration of a headset tester panel with a NATO jack, mic and phone jacks, a slide switch and a knob">
+    <header class="mj-top"><div><h1>Aircraft headset tester</h1><p>Bench test equipment, soldered and wired to the build manual</p></div><p class="mj-won"><b>Complete</b> SAIT, 2026</p></header>
+    <img class="wk-hero" src="portfolio-tester.webp" width="1620" height="1012" alt="Rendered illustration of a headset tester panel with a NATO jack, mic and phone jacks, a slide switch and a knob">
     <p class="mj-fine wk-cap">Illustration of the panel parts, not a photo of the finished tester.</p>
-    <section class="mj-lede"><div><h2>What it is</h2><p>A battery-powered box that checks aircraft headsets on the bench. Plug in a headset, by the single NATO plug or the separate mic and phone plugs, and you can hear whether the fault is in the headset or in the aircraft. The circuit comes from a build manual. Every solder joint and every wire is mine.</p></div>
-      <div><h2>Why it matters</h2><p>When a pilot says the headset is dead, it could be the headset, the jack or the audio panel. Testing the headset first is quick, and it can save someone pulling a panel that was fine all along.</p></div></section>
+    <section class="mj-lede"><div><h2>What it is</h2><p>A battery-powered tester for aircraft headsets. It accepts a single NATO plug or separate mic and phone plugs, and isolates a fault to the headset or to the aircraft. The circuit follows the published build manual; board soldering, panel wiring and final assembly are my work.</p></div>
+      <div><h2>Why it matters</h2><p>A dead-headset report can be the headset, the jack or the audio panel. Ruling out the headset first takes a minute and avoids removing a serviceable panel.</p></div></section>
     <nav class="mj-jump" aria-label="On this page"><a href="#wires">Follow the wiring</a><a href="#check">Checking a headset</a><a href="#facts">At a glance</a></nav>
     <section class="mj-sec" id="wires"><h2>Follow the wiring</h2><p class="mj-lead">Fourteen connections join the panel, the board and the battery. Step through them, short runs first and power last.</p>
       <p class="mj-fine wk-sw">Swipe the drawing sideways to see all of it.</p><div class="wk-b"><div class="wk-sv"><svg viewBox="0 0 860 430" role="img" aria-label="Back of the front panel with the NATO jack, mic jack, phone jack and slide switch above, and the circuit board and battery below">
@@ -68,7 +68,7 @@
         <div class="wk-m"><p data-say aria-live="polite"></p><div class="wk-g"><button type="button" class="btn" data-prev>Previous</button><button type="button" class="btn primary" data-next>Next wire</button><button type="button" class="btn" data-all>Show all</button></div><ol class="wk-run"><li data-run data-a="SW16" data-b="SW17" data-k="short" data-say="A short jumper, so one switch position feeds the next."><button type="button">Switch 16 to Switch 17</button></li><li data-run data-a="SW11" data-b="NATO3" data-k="short" data-say="The switch to mic LO."><button type="button">Switch 11 to NATO pin 3</button></li><li data-run data-a="NATO1" data-b="MICH" data-k="short" data-say="Mic HI, across to the mic jack."><button type="button">NATO pin 1 to Mic jack HI</button></li><li data-run data-a="NATO2" data-b="PHH" data-k="short" data-say="Phone HI, across to the phone jack."><button type="button">NATO pin 2 to Phone jack HI</button></li><li data-run data-a="NATO3" data-b="MICL" data-k="short" data-say="Mic LO, to the mic jack."><button type="button">NATO pin 3 to Mic jack LO</button></li><li data-run data-a="NATO4" data-b="PHL" data-k="short" data-say="Phone LO, to the phone jack."><button type="button">NATO pin 4 to Phone jack LO</button></li><li data-run data-a="PCB1" data-b="SW18" data-k="board" data-say="Board pad 1 to the switch."><button type="button">Board pad 1 to Switch 18</button></li><li data-run data-a="PCB4" data-b="SW12" data-k="board" data-say="Board pad 4 to the switch."><button type="button">Board pad 4 to Switch 12</button></li><li data-run data-a="PCB7" data-b="SW15" data-k="board" data-say="Board pad 7 to the switch."><button type="button">Board pad 7 to Switch 15</button></li><li data-run data-a="PCB5" data-b="NATO4" data-k="board" data-say="Board pad 5 to phone LO. Two wires share this lug."><button type="button">Board pad 5 to NATO pin 4</button></li><li data-run data-a="MICIN" data-b="NATO1" data-k="board" data-say="The board listens to the mic here. Two wires share this lug."><button type="button">Board MIC HI IN to NATO pin 1</button></li><li data-run data-a="PHIN" data-b="NATO2" data-k="board" data-say="The board drives the earphones here. Two wires share this lug."><button type="button">Board PHONE HI IN to NATO pin 2</button></li><li data-run data-a="BATP" data-b="SW17" data-k="power" data-say="Battery positive, through the switch."><button type="button">Battery + to Switch 17</button></li><li data-run data-a="BATN" data-b="GND" data-k="power" data-say="Battery negative to the board ground."><button type="button">Battery − to Board GND</button></li></ol></div></div>
       <p class="mj-fine">Redrawn for this page from the wire list. Positions are arranged so you can follow them; the real panel is tighter.</p></section>
     <section class="mj-sec" id="check"><h2>Checking a headset</h2><p class="mj-lead">You can do the first check with a meter alone. Aviation earphones are high impedance, about 600 Ω, so a reading tells you a lot.</p><table class="mj-spec"><tr><th>About 600 Ω</th><td>The earphones and their wiring are good.</td></tr><tr><th>No reading</th><td>Open. A broken wire or a bad joint, often at the plug.</td></tr><tr><th>Near zero</th><td>Shorted. HI and LO are touching somewhere.</td></tr></table></section>
-    <section class="mj-sec" id="facts"><h2>At a glance</h2><table class="mj-spec"><tr><th>Tests</th><td>Headset microphone and earphones</td></tr><tr><th>Plugs</th><td>NATO single plug, or separate mic and phone plugs</td></tr><tr><th>NATO pins</th><td>1 mic HI, 2 phone HI, 3 mic LO, 4 phone LO</td></tr><tr><th>Inside</th><td>Circuit board, slide switch, battery, status light</td></tr><tr><th>My part</th><td>All soldering, wire work and assembly</td></tr></table></section>
+    <section class="mj-sec" id="facts"><h2>At a glance</h2><table class="mj-spec"><tr><th>Tests</th><td>Headset microphone and earphones</td></tr><tr><th>Plugs</th><td>NATO single plug, or separate mic and phone plugs</td></tr><tr><th>NATO pins</th><td>1 mic HI, 2 phone HI, 3 mic LO, 4 phone LO</td></tr><tr><th>Inside</th><td>Circuit board, slide switch, battery, status light</td></tr><tr><th>Scope</th><td>Soldering, wiring and assembly</td></tr></table></section>
   </div>
 </main>
 
@@ -79,8 +79,8 @@
     <span class="taskbar-right" data-uptime>session 00:00:00</span>
   </footer>
 
-  <script src="store.js"></script>
-  <script src="script.js"></script>
-  <script src="work.js" defer></script>
+  <script src="store.js?v=4df4990b"></script>
+  <script src="script.js?v=aebaccfd"></script>
+  <script src="work.js?v=cbf99cb1" defer></script>
 </body>
 </html>

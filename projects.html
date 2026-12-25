@@ -17,8 +17,8 @@
   <meta name="apple-mobile-web-app-title" content="KSAN">
   <script>try{if(sessionStorage.getItem('archive-auth')!=='1')location.replace('index.html');if(/[?&]embed=1/.test(location.search))document.documentElement.dataset.embed='1';var d=document.documentElement,L=localStorage,t=L.getItem('archive-theme'),s=JSON.parse(localStorage.getItem('ksan.settings')||'{}');if(L.getItem('ksan.v9')!=='2'){L.setItem('archive-theme',t='dark');L.setItem('ksan.v9','2')}d.dataset.theme=t==='light'?t:'dark';if(s.accent&&(s.v9||s.accent!=='orange'))d.dataset.accent=s.accent;if(s.v9&&s.wallpaper&&s.wallpaper!=='auto')d.dataset.wall=s.wallpaper;if(s.motion==='reduce')d.dataset.motion='reduce'}catch(e){}</script>
   <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="projects.css">
+  <link rel="stylesheet" href="style.css?v=6504df0a">
+  <link rel="stylesheet" href="projects.css?v=72b17a91">
 </head>
 <body class="ed">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -55,8 +55,8 @@
     <section class="pj"><h1>Projects</h1>
       <a class="pj-c" href="majin.html"><div class="pj-a"><canvas data-pj="jet" width="900" height="520" aria-hidden="true"></canvas></div><div class="pj-t"><p class="pj-w">1st place, December 2026</p><h2>M.A.J.I.N CB</h2><p>Landing gear control and warning system in a 3D-printed F-22. Three ESP32 boards, three servos, a touch screen and a camera, with lamps that only go green when the gear is really down.</p><p class="pj-g">Virtual bench, Boolean logic, sketches, 3D model, technical document, firmware</p></div></a>
       <a class="pj-c r" href="project-esp32-radar.html"><div class="pj-a"><canvas data-pj="radar" width="900" height="520" aria-hidden="true"></canvas></div><div class="pj-t"><p class="pj-w">Complete, December 2026</p><h2>ESP32 sweeping radar</h2><p>An ultrasonic sensor on a servo that beeps faster as something gets closer, and hosts its own Wi-Fi radar screen for any phone nearby.</p><p class="pj-g">Virtual bench, live dashboard, wiring, logic, technical document, 3D parts, firmware</p></div></a>
-      <a class="pj-c" href="project-wiring-harness.html"><div class="pj-a"><img src="portfolio/harness.webp" width="1620" height="1012" alt="" loading="lazy"></div><div class="pj-t"><p class="pj-w">Complete, 2026</p><h2>Aircraft wiring harness</h2><p>Built by hand from a wiring diagram: every crimp, solder joint, shield and lacing tie.</p><p class="pj-g">Find-the-fault bench, the work step by step, ground stud</p></div></a>
-      <a class="pj-c r" href="project-headset-tester.html"><div class="pj-a"><img src="portfolio/tester.webp" width="1620" height="1012" alt="" loading="lazy"></div><div class="pj-t"><p class="pj-w">Complete, 2026</p><h2>Aircraft headset tester</h2><p>A bench box that tells you whether the fault is in the headset or the aircraft. Soldered and wired by hand.</p><p class="pj-g">All 14 connections, headset checks</p></div></a>
+      <a class="pj-c" href="project-wiring-harness.html"><div class="pj-a"><img src="portfolio-harness.webp" width="1620" height="1012" alt="" loading="lazy"></div><div class="pj-t"><p class="pj-w">Complete, 2026</p><h2>Aircraft wiring harness</h2><p>Built by hand from a wiring diagram: every crimp, solder joint, shield and lacing tie.</p><p class="pj-g">Find-the-fault bench, the work step by step, ground stud</p></div></a>
+      <a class="pj-c r" href="project-headset-tester.html"><div class="pj-a"><img src="portfolio-tester.webp" width="1620" height="1012" alt="" loading="lazy"></div><div class="pj-t"><p class="pj-w">Complete, 2026</p><h2>Aircraft headset tester</h2><p>A bench box that tells you whether the fault is in the headset or the aircraft. Soldered and wired by hand.</p><p class="pj-g">All 14 connections, headset checks</p></div></a>
       <a class="pj-e" href="portfolio.html">See the employer portfolio</a>
     </section>
 </main>
@@ -68,8 +68,8 @@
     <span class="taskbar-right" data-uptime>session 00:00:00</span>
   </footer>
 
-  <script src="store.js"></script>
-  <script src="script.js"></script>
-  <script src="projects.js" defer></script>
+  <script src="store.js?v=4df4990b"></script>
+  <script src="script.js?v=aebaccfd"></script>
+  <script src="projects.js?v=21eb9bbb" defer></script>
 </body>
 </html>
