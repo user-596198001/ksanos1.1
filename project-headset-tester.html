@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-9eskrTY2FtKbrmvo9jKbBdnPjeD9UpGjecRMFrfsCtI='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://i.ytimg.com; media-src 'self' data: blob:; connect-src 'self' data: blob:; frame-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'self'; object-src 'self' blob:">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="KSAN: a personal operating system for notes, builds and machines.">
+  <meta name="theme-color" content="#0f1012">
+  <meta property="og:title" content="Headset tester — ksan">
+  <meta property="og:description" content="KSAN: a personal operating system for notes, builds and machines.">
+  <meta property="og:type" content="website">
+  <title>Headset tester — ksan</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="KSAN">
+  <script>try{if(sessionStorage.getItem('archive-auth')!=='1')location.replace('index.html');if(/[?&]embed=1/.test(location.search))document.documentElement.dataset.embed='1';var d=document.documentElement,L=localStorage,t=L.getItem('archive-theme'),s=JSON.parse(localStorage.getItem('ksan.settings')||'{}');if(L.getItem('ksan.v9')!=='2'){L.setItem('archive-theme',t='dark');L.setItem('ksan.v9','2')}d.dataset.theme=t==='light'?t:'dark';if(s.accent&&(s.v9||s.accent!=='orange'))d.dataset.accent=s.accent;if(s.v9&&s.wallpaper&&s.wallpaper!=='auto')d.dataset.wall=s.wallpaper;if(s.motion==='reduce')d.dataset.motion='reduce'}catch(e){}</script>
+  <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="majin.css">
+  <link rel="stylesheet" href="work.css">
+</head>
+<body class="ed">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ================= TOP BAR ================= -->
+  <header class="topbar">
+    <a class="brand" href="home.html" aria-label="KSAN home"><span class="brand-mark" aria-hidden="true"></span><span class="brand-text">ksan</span></a>
+    <nav class="nav" aria-label="Main">
+      <a class="nav-a" href="home.html">Home</a>
+      <a class="nav-a" href="academics.html" aria-current="page">Career</a>
+      <a class="nav-a" href="garage.html">Garage</a>
+      <a class="nav-a" href="journal.html">Journal</a>
+      <a class="nav-a" href="gaming.html">Gaming</a>
+      <a class="nav-a" href="app.html#tools">Tools</a>
+    </nav>
+    <div class="tray">
+      <span class="tray-status"><span class="dot"></span>nominal</span>
+      <span data-clock></span>
+      <button class="search-btn" type="button" data-goto aria-label="Go to… (Ctrl K)" title="Go to (Ctrl K)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>Go to…</span><kbd>Ctrl K</kbd>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle light or dark theme" title="Theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn" type="button" data-signout aria-label="Sign out" title="Sign out">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 16l-4-4 4-4M6 12h10"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="subnav" aria-label="Career"><a href="academics.html">Academics</a><a href="app.html#career">Licence</a><a href="app.html#resume">Resume</a><a href="projects.html" aria-current="page">Projects</a></nav>
+
+  <main id="main" class="pg mj-page">
+  <div class="mj wk" data-hst>
+    <header class="mj-top"><div><h1>Aircraft headset tester</h1><p>Soldered and wired by hand from a wiring diagram</p></div><p class="mj-won"><b>Complete</b> SAIT, 2026</p></header>
+    <img class="wk-hero" src="portfolio/tester.webp" width="1620" height="1012" alt="Rendered illustration of a headset tester panel with a NATO jack, mic and phone jacks, a slide switch and a knob">
+    <p class="mj-fine wk-cap">Illustration of the panel parts, not a photo of the finished tester.</p>
+    <section class="mj-lede"><div><h2>What it is</h2><p>A battery-powered box that checks aircraft headsets on the bench. Plug in a headset, by the single NATO plug or the separate mic and phone plugs, and you can hear whether the fault is in the headset or in the aircraft. The circuit comes from a build manual. Every solder joint and every wire is mine.</p></div>
+      <div><h2>Why it matters</h2><p>When a pilot says the headset is dead, it could be the headset, the jack or the audio panel. Testing the headset first is quick, and it can save someone pulling a panel that was fine all along.</p></div></section>
+    <nav class="mj-jump" aria-label="On this page"><a href="#wires">Follow the wiring</a><a href="#check">Checking a headset</a><a href="#facts">At a glance</a></nav>
+    <section class="mj-sec" id="wires"><h2>Follow the wiring</h2><p class="mj-lead">Fourteen connections join the panel, the board and the battery. Step through them, short runs first and power last.</p>
+      <p class="mj-fine wk-sw">Swipe the drawing sideways to see all of it.</p><div class="wk-b"><div class="wk-sv"><svg viewBox="0 0 860 430" role="img" aria-label="Back of the front panel with the NATO jack, mic jack, phone jack and slide switch above, and the circuit board and battery below">
+        <rect x="20" y="20" width="820" height="186" rx="14" fill="#9a9d9b"/><rect x="20" y="20" width="820" height="186" rx="14" fill="none" stroke="#c7cac8" stroke-width="2"/><circle cx="136" cy="124" r="70" fill="#6e716f"/><circle cx="330" cy="124" r="58" fill="#6e716f"/><circle cx="478" cy="124" r="58" fill="#6e716f"/><rect x="598" y="66" width="238" height="116" rx="10" fill="#6e716f"/>
+        <rect x="60" y="282" width="630" height="112" rx="8" fill="#2e6b3f" stroke="#1d4629" stroke-width="2"/><rect x="742" y="284" width="100" height="120" rx="10" fill="#2a2d24"/>
+        <text x="136" y="42" class="l">NATO jack</text><text x="330" y="52" class="l">Mic jack</text><text x="478" y="52" class="l">Phone jack</text><text x="717" y="52" class="l">Slide switch</text><text x="375" y="384" class="l w">Circuit board</text><text x="792" y="422" class="l">Battery</text><g data-pts><g data-p="NATO1"><circle cx="108" cy="96" r="17"/><text x="108" y="101">1</text></g><g data-p="NATO2"><circle cx="164" cy="96" r="17"/><text x="164" y="101">2</text></g><g data-p="NATO3"><circle cx="108" cy="152" r="17"/><text x="108" y="157">3</text></g><g data-p="NATO4"><circle cx="164" cy="152" r="17"/><text x="164" y="157">4</text></g><g data-p="MICH"><circle cx="330" cy="96" r="17"/><text x="330" y="101">HI</text></g><g data-p="MICL"><circle cx="330" cy="152" r="17"/><text x="330" y="157">LO</text></g><g data-p="PHH"><circle cx="478" cy="96" r="17"/><text x="478" y="101">HI</text></g><g data-p="PHL"><circle cx="478" cy="152" r="17"/><text x="478" y="157">LO</text></g><g data-p="SW11"><circle cx="630" cy="96" r="17"/><text x="630" y="101">11</text></g><g data-p="SW12"><circle cx="688" cy="96" r="17"/><text x="688" y="101">12</text></g><g data-p="SW13"><circle cx="746" cy="96" r="17"/><text x="746" y="101">13</text></g><g data-p="SW14"><circle cx="804" cy="96" r="17"/><text x="804" y="101">14</text></g><g data-p="SW15"><circle cx="630" cy="152" r="17"/><text x="630" y="157">15</text></g><g data-p="SW16"><circle cx="688" cy="152" r="17"/><text x="688" y="157">16</text></g><g data-p="SW17"><circle cx="746" cy="152" r="17"/><text x="746" y="157">17</text></g><g data-p="SW18"><circle cx="804" cy="152" r="17"/><text x="804" y="157">18</text></g><g data-p="MICIN"><circle cx="120" cy="336" r="17"/><text x="120" y="341">MIC</text></g><g data-p="PHIN"><circle cx="196" cy="336" r="17"/><text x="196" y="341">PHN</text></g><g data-p="PCB5"><circle cx="272" cy="336" r="17"/><text x="272" y="341">5</text></g><g data-p="PCB1"><circle cx="396" cy="336" r="17"/><text x="396" y="341">1</text></g><g data-p="PCB4"><circle cx="472" cy="336" r="17"/><text x="472" y="341">4</text></g><g data-p="PCB7"><circle cx="548" cy="336" r="17"/><text x="548" y="341">7</text></g><g data-p="GND"><circle cx="624" cy="336" r="17"/><text x="624" y="341">GND</text></g><g data-p="BATP"><circle cx="792" cy="316" r="17"/><text x="792" y="321">+</text></g><g data-p="BATN"><circle cx="792" cy="372" r="17"/><text x="792" y="377">−</text></g></g></svg></div>
+        <div class="wk-m"><p data-say aria-live="polite"></p><div class="wk-g"><button type="button" class="btn" data-prev>Previous</button><button type="button" class="btn primary" data-next>Next wire</button><button type="button" class="btn" data-all>Show all</button></div><ol class="wk-run"><li data-run data-a="SW16" data-b="SW17" data-k="short" data-say="A short jumper, so one switch position feeds the next."><button type="button">Switch 16 to Switch 17</button></li><li data-run data-a="SW11" data-b="NATO3" data-k="short" data-say="The switch to mic LO."><button type="button">Switch 11 to NATO pin 3</button></li><li data-run data-a="NATO1" data-b="MICH" data-k="short" data-say="Mic HI, across to the mic jack."><button type="button">NATO pin 1 to Mic jack HI</button></li><li data-run data-a="NATO2" data-b="PHH" data-k="short" data-say="Phone HI, across to the phone jack."><button type="button">NATO pin 2 to Phone jack HI</button></li><li data-run data-a="NATO3" data-b="MICL" data-k="short" data-say="Mic LO, to the mic jack."><button type="button">NATO pin 3 to Mic jack LO</button></li><li data-run data-a="NATO4" data-b="PHL" data-k="short" data-say="Phone LO, to the phone jack."><button type="button">NATO pin 4 to Phone jack LO</button></li><li data-run data-a="PCB1" data-b="SW18" data-k="board" data-say="Board pad 1 to the switch."><button type="button">Board pad 1 to Switch 18</button></li><li data-run data-a="PCB4" data-b="SW12" data-k="board" data-say="Board pad 4 to the switch."><button type="button">Board pad 4 to Switch 12</button></li><li data-run data-a="PCB7" data-b="SW15" data-k="board" data-say="Board pad 7 to the switch."><button type="button">Board pad 7 to Switch 15</button></li><li data-run data-a="PCB5" data-b="NATO4" data-k="board" data-say="Board pad 5 to phone LO. Two wires share this lug."><button type="button">Board pad 5 to NATO pin 4</button></li><li data-run data-a="MICIN" data-b="NATO1" data-k="board" data-say="The board listens to the mic here. Two wires share this lug."><button type="button">Board MIC HI IN to NATO pin 1</button></li><li data-run data-a="PHIN" data-b="NATO2" data-k="board" data-say="The board drives the earphones here. Two wires share this lug."><button type="button">Board PHONE HI IN to NATO pin 2</button></li><li data-run data-a="BATP" data-b="SW17" data-k="power" data-say="Battery positive, through the switch."><button type="button">Battery + to Switch 17</button></li><li data-run data-a="BATN" data-b="GND" data-k="power" data-say="Battery negative to the board ground."><button type="button">Battery − to Board GND</button></li></ol></div></div>
+      <p class="mj-fine">Redrawn for this page from the wire list. Positions are arranged so you can follow them; the real panel is tighter.</p></section>
+    <section class="mj-sec" id="check"><h2>Checking a headset</h2><p class="mj-lead">You can do the first check with a meter alone. Aviation earphones are high impedance, about 600 Ω, so a reading tells you a lot.</p><table class="mj-spec"><tr><th>About 600 Ω</th><td>The earphones and their wiring are good.</td></tr><tr><th>No reading</th><td>Open. A broken wire or a bad joint, often at the plug.</td></tr><tr><th>Near zero</th><td>Shorted. HI and LO are touching somewhere.</td></tr></table></section>
+    <section class="mj-sec" id="facts"><h2>At a glance</h2><table class="mj-spec"><tr><th>Tests</th><td>Headset microphone and earphones</td></tr><tr><th>Plugs</th><td>NATO single plug, or separate mic and phone plugs</td></tr><tr><th>NATO pins</th><td>1 mic HI, 2 phone HI, 3 mic LO, 4 phone LO</td></tr><tr><th>Inside</th><td>Circuit board, slide switch, battery, status light</td></tr><tr><th>My part</th><td>All soldering, wire work and assembly</td></tr></table></section>
+  </div>
+</main>
+
+  <!-- ================= TASKBAR ================= -->
+  <footer class="taskbar">
+    <span class="taskbar-label">ws/03</span>
+    <div class="tasks" data-tasks></div>
+    <span class="taskbar-right" data-uptime>session 00:00:00</span>
+  </footer>
+
+  <script src="store.js"></script>
+  <script src="script.js"></script>
+  <script src="work.js" defer></script>
+</body>
+</html>

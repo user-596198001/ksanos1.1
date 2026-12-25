@@ -1,0 +1,80 @@
+KSAN: how to change things
+==========================
+
+Edit a file on github.com (pencil icon) and commit. The site updates in a
+minute or two. If a page looks old: Tools > Admin > System > Refresh offline cache.
+
+WHAT TO EDIT
+  Cars                  garage-data.js     one block per car; the notes at the top explain it
+  Service log           on the Garage page: Service > Log work (saved in this browser)
+  Avatar                Gaming > Avatar (saved in this browser)
+  Journal, for everyone journal-data.js    Journal > Save a copy, then upload that file. That
+                                           makes the entries public, lock or no lock
+  RuneScape account     ksan-config.js     osrs: 'NAME'
+  Top priority          ksan-config.js     used by the assistant and KSAN OS
+  Projects, notes       os-data.js
+  Emulators             emulators.js       put each one in apps/emulators/<name>/
+  MAJIN files           majin/             the page text is in src/majin_page.py
+  Radar files           radar/             the page text is in src/radar_page.py; after changing
+                                           it run src/radar_pdf.py to rebuild the document
+  Resume                Career > Resume > Edit (this browser), or resumeSeed in src/academics.js
+
+  This site is public. Never put your name, address, phone or email in it.
+
+WHERE YOUR DATA LIVES
+  Journal entries, logbook, garage photos, paint, savings, tasks and finance
+  are saved in the browser you typed them into. They are not on GitHub.
+  Back up: Tools > Settings > Privacy & data > Export with files.
+  Move to another browser: import that file there.
+  Clearing site data erases everything, so export first.
+
+BUYING A CAR
+  Garage > the car > Savings > I bought it. It joins your cars, gets a service
+  log, and the two covered bays open so you can choose what comes next.
+  To make it permanent for every browser, change category "target" to "owned"
+  in garage-data.js and add status: "operational".
+
+EMPLOYER PORTFOLIO
+  Contact links         ksan-config.js, the portfolio block. Anything there is public
+  Words, resume, skills src/portfolio_page.py, then build, then src/portfolio_pdf.py
+  Grades                FINALS in src/academics.js, then build
+  Harness, headset      src/work_pages.py
+  Pictures              portfolio/   replace harness.webp or tester.webp with a real
+                        photo of the same name and shape (16:10). Change the caption
+                        under it in src/work_pages.py too
+  Link to one tab       portfolio.html#projects, #grades, #skills or #resume
+
+JOURNAL LOCK
+  It uses the same name and password as the site and locks again when you
+  close the tab or press Lock. It hides the pages. It does not encrypt them:
+  someone at your unlocked computer who knows browsers can still read them.
+
+PHOTOS EVERYONE CAN SEE
+  Upload the picture to images/garage/ and list it under photos for that car.
+
+PASSWORD
+  Only SHA-256 hashes are stored, at the top of script.js (USER_HASH and
+  PASS_HASH). Replace them to change it. The sign-in hides the pages; it does
+  not protect them, because the check runs in the visitor's browser. For real
+  protection put the site behind something like Cloudflare Access.
+
+CHANGING THE CODE
+  Readable sources are in src/. The scripts and styles in the main folder are
+  minified copies.
+    Tabs                 NAV and CAREER in src/build.py (the Lounge has its own
+                         copy in apps/casino/index.html)
+    Home                 src/home.js (menu), src/home-gl.js (the scene and its shapes)
+    Gaming               src/gaming.js (blades, icons), src/avatar.js
+    Car drawings         CARS in src/car-sketch.js, in millimetres
+    Journal              src/journal.js, src/css/journal.css
+    Tools page groups    GROUPS in src/os.16.js
+    Assistant            src/os.17.js
+    Garage room          src/garage-gl.js      Garage page   src/garage.js
+    Radar bench          src/radar-page.js
+    MAJIN 3D and logic   src/majin-page.js     MAJIN bench   src/majin.js
+    Tracker              src/osrs.js           Weather, maps src/flightdeck.js
+  After adding a file by hand, run  python3 src/make_sw.py .  so it works offline.
+
+KSAN OS AND KLINUX
+  Still here: Tools > KSAN OS and Tools > KLinux. Press ? inside KSAN OS for
+  its shortcuts, or type help in the terminal.

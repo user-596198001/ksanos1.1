@@ -1,0 +1,1 @@
+!function(){"use strict";var e=document.querySelector("[data-signin]");e&&(matchMedia("(pointer: fine)").matches&&e.username.focus(),e.username.addEventListener("keydown",function(n){"Enter"===n.key&&e.username.value&&!e.password.value&&(n.preventDefault(),e.password.focus())}),document.addEventListener("keydown",function(n){"Escape"===n.key&&(e.reset(),e.username.focus())}))}();
