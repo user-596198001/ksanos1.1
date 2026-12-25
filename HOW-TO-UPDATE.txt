@@ -8,7 +8,7 @@ WHAT TO EDIT
   Cars                  garage-data.js     one block per car; the notes at the top explain it
   Service log           on the Garage page: Service > Log work (saved in this browser)
   Avatar                Gaming > Avatar (saved in this browser)
-  Journal, for everyone journal-data.js    Journal > Save a copy, then upload that file. That
+  Journal, for everyone journal-data.js    Log > Save a copy, then upload that file. That
                                            makes the entries public, lock or no lock
   RuneScape account     ksan-config.js     osrs: 'NAME'
   Top priority          ksan-config.js     used by the assistant and KSAN OS
@@ -18,6 +18,9 @@ WHAT TO EDIT
   Radar files           radar/             the page text is in src/radar_page.py; after changing
                                            it run src/radar_pdf.py to rebuild the document
   Resume                Career > Resume > Edit (this browser), or resumeSeed in src/academics.js
+
+  Music                 replace music-1.mp3 and music-2.mp3 (25 MB each at most). Volume and
+                        the list are at the top of src/music.js. The button turns it off
 
   This site is public. Never put your name, address, phone or email in it.
 
@@ -47,7 +50,7 @@ EMPLOYER PORTFOLIO
   Link to a section     portfolio.html#profile, #majin, #radar, #harness, #headset, #skills,
                         #training, #resume, #contact
 
-JOURNAL LOCK
+LOG LOCK
   It uses the same name and password as the site and locks again when you
   close the tab or press Lock. It hides the pages. It does not encrypt them:
   someone at your unlocked computer who knows browsers can still read them.
@@ -69,8 +72,9 @@ CHANGING THE CODE
     Home                 src/home.js (menu), src/home-gl.js (the scene and its shapes)
     Gaming               src/gaming.js (gamercard, games, records), src/avatar.js
     Sign-in              src/entrance.js, src/css/entrance.css
-    Car drawings         CARS in src/car-sketch.js, in millimetres
-    Journal              src/journal.js, src/css/journal.css
+    3D cars, wheels      CARS and RIMS in src/car-3d.js, in millimetres. Flat drawings used by
+                         KSAN OS and very old browsers are in src/car-sketch.js
+    Log                  src/journal.js, src/css/journal.css
     Tools page groups    GROUPS in src/os.16.js
     Assistant            src/os.17.js
     Garage room          src/garage-gl.js      Garage page   src/garage.js

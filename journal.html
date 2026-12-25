@@ -7,18 +7,18 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="KSAN: a personal operating system for notes, builds and machines.">
   <meta name="theme-color" content="#0f1012">
-  <meta property="og:title" content="journal — ksan">
+  <meta property="og:title" content="log — ksan">
   <meta property="og:description" content="KSAN: a personal operating system for notes, builds and machines.">
   <meta property="og:type" content="website">
-  <title>journal — ksan</title>
+  <title>log — ksan</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="KSAN">
   <script>try{if(sessionStorage.getItem('archive-auth')!=='1')location.replace('index.html');if(/[?&]embed=1/.test(location.search))document.documentElement.dataset.embed='1';var d=document.documentElement,L=localStorage,t=L.getItem('archive-theme'),s=JSON.parse(localStorage.getItem('ksan.settings')||'{}');if(L.getItem('ksan.v9')!=='2'){L.setItem('archive-theme',t='dark');L.setItem('ksan.v9','2')}d.dataset.theme=t==='light'?t:'dark';if(s.accent&&(s.v9||s.accent!=='orange'))d.dataset.accent=s.accent;if(s.v9&&s.wallpaper&&s.wallpaper!=='auto')d.dataset.wall=s.wallpaper;if(s.motion==='reduce')d.dataset.motion='reduce'}catch(e){}</script>
   <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=6504df0a">
-  <link rel="stylesheet" href="journal.css?v=4438c18e">
+  <link rel="stylesheet" href="style.css?v=d5b4c870">
+  <link rel="stylesheet" href="journal.css?v=a0a75df2">
 <script src="motion.js?v=526de5ac"></script>
 </head>
 <body class="ed">
@@ -31,7 +31,7 @@
       <a class="nav-a" href="home.html">Home</a>
       <a class="nav-a" href="academics.html">Career</a>
       <a class="nav-a" href="garage.html">Garage</a>
-      <a class="nav-a" href="journal.html" aria-current="page">Journal</a>
+      <a class="nav-a" href="journal.html" aria-current="page">Log</a>
       <a class="nav-a" href="gaming.html">Gaming</a>
       <a class="nav-a" href="app.html#tools">Tools</a>
     </nav>
@@ -51,17 +51,14 @@
   </header>
 
   <main id="main" class="pg jn-main">
-    <section class="jb" data-journal aria-label="Journal">
-      <div class="jb-s"><div class="jb-b" data-bookx>
-        <div class="jb-back l"></div><div class="jb-back"></div>
-        <div class="jb-p l" data-left></div><div class="jb-p r" data-right aria-live="polite"></div>
-        <div class="jb-ms" data-measure aria-hidden="true"></div>
-        <div class="jb-leaf" data-leaf hidden aria-hidden="true"><div class="f"></div><div class="b"></div></div>
-        <div class="jb-cover"><i></i><div><h1>Journal</h1>
-          <form class="jb-lk" data-lockf autocomplete="off" novalidate><label>Name<input name="u" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64"></label><label>Key<input name="p" type="password" autocomplete="off" maxlength="128"></label><button>Open</button><p data-lm aria-live="polite"></p></form></div></div>
-      </div></div>
-      <div class="jb-toc" data-toc hidden></div>
-      <div class="jb-tools"><button type="button" data-prev aria-label="Previous page">Back</button><button type="button" class="go" data-bw>Write</button><button type="button" class="go" data-bs hidden>Save</button><button type="button" data-bx hidden>Cancel</button><button type="button" data-bc aria-expanded="false">Contents</button><button type="button" data-bed>Edit</button><button type="button" data-bdel>Tear out</button><button type="button" data-bcopy>Save a copy</button><button type="button" data-block>Lock</button><button type="button" data-next aria-label="Next page">Turn</button><span data-jm role="status"></span></div>
+    <section class="lg" data-log aria-label="Log">
+      <form class="lg-lock" data-lockf autocomplete="off" novalidate><h1>Log</h1><p>Locked. Use your site login.</p><label>login <input name="u" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64"></label><label>password <input name="p" type="password" autocomplete="off" maxlength="128"></label><div><button>Unlock</button><span data-lm aria-live="polite"></span></div></form>
+      <div class="lg-in" data-in hidden>
+        <header class="lg-h"><b>KSAN LOG</b><span data-total></span><span class="z" data-z></span></header>
+        <aside class="lg-l"><input type="search" data-q placeholder="Find an entry" aria-label="Find an entry"><ol data-msgs></ol></aside>
+        <article class="lg-m" data-msg tabindex="0" aria-live="polite"></article>
+        <footer class="lg-f"><button type="button" class="go" data-new>New entry</button><button type="button" class="go" data-save hidden>Send to log</button><button type="button" data-cancel hidden>Cancel</button><button type="button" data-edit>Edit</button><button type="button" data-del>Delete</button><button type="button" data-case aria-pressed="false">Normal case</button><button type="button" data-copy>Save a copy</button><button type="button" data-lock>Lock</button><span data-say role="status"></span></footer>
+      </div>
     </section>
 </main>
 
@@ -75,6 +72,7 @@
   <script src="store.js?v=4df4990b"></script>
   <script src="script.js?v=aebaccfd"></script>
   <script src="journal-data.js?v=cf87f870" defer></script>
-  <script src="journal.js?v=161aba58" defer></script>
+  <script src="journal.js?v=6b066182" defer></script>
+<script src="music.js?v=1cdef127" defer></script>
 </body>
 </html>

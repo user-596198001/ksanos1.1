@@ -17,8 +17,8 @@
   <meta name="apple-mobile-web-app-title" content="KSAN">
   <script>try{if(sessionStorage.getItem('archive-auth')!=='1')location.replace('index.html');if(/[?&]embed=1/.test(location.search))document.documentElement.dataset.embed='1';var d=document.documentElement,L=localStorage,t=L.getItem('archive-theme'),s=JSON.parse(localStorage.getItem('ksan.settings')||'{}');if(L.getItem('ksan.v9')!=='2'){L.setItem('archive-theme',t='dark');L.setItem('ksan.v9','2')}d.dataset.theme='dark';d.dataset.lock='1';if(s.accent&&(s.v9||s.accent!=='orange'))d.dataset.accent=s.accent;if(s.v9&&s.wallpaper&&s.wallpaper!=='auto')d.dataset.wall=s.wallpaper;if(s.motion==='reduce')d.dataset.motion='reduce'}catch(e){}</script>
   <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=6504df0a">
-  <link rel="stylesheet" href="garage.css?v=b65dc736">
+  <link rel="stylesheet" href="style.css?v=d5b4c870">
+  <link rel="stylesheet" href="garage.css?v=06cfcf2f">
 <script src="motion.js?v=526de5ac"></script>
 </head>
 <body class="ed">
@@ -31,7 +31,7 @@
       <a class="nav-a" href="home.html">Home</a>
       <a class="nav-a" href="academics.html">Career</a>
       <a class="nav-a" href="garage.html" aria-current="page">Garage</a>
-      <a class="nav-a" href="journal.html">Journal</a>
+      <a class="nav-a" href="journal.html">Log</a>
       <a class="nav-a" href="gaming.html">Gaming</a>
       <a class="nav-a" href="app.html#tools">Tools</a>
     </nav>
@@ -55,11 +55,11 @@
       <div class="gx-stage">
         <canvas class="gx-gl" data-gl aria-hidden="true"></canvas>
         <header class="gx-title"><h1 id="gx-h" data-name></h1><p data-trim></p><p class="gx-state" data-state></p></header>
-        <div class="gx-media" data-media><div class="gx-slides" data-slides></div>
+        <div class="gx-media" data-media><canvas class="gx-c3" data-car3 role="img" aria-label="The car in 3D. Drag to turn it, scroll to zoom."></canvas><div class="gx-slides" data-slides></div>
           <button type="button" class="gx-go prev" data-step="-1" aria-label="Previous car">&lsaquo;</button><button type="button" class="gx-go next" data-step="1" aria-label="Next car">&rsaquo;</button></div>
         <div class="gx-ctl">
           <canvas class="gx-tach" data-tach width="264" height="264" role="img" aria-label="Rev counter"></canvas>
-          <div class="gx-btns"><button type="button" class="gx-start" data-start aria-pressed="false">Start</button><button type="button" data-rev disabled>Rev</button><button type="button" data-lamp aria-pressed="false">Lights</button><span class="gx-moods" role="group" aria-label="Room"><button type="button" data-mood="0">Studio</button><button type="button" data-mood="1">Dusk</button><button type="button" data-mood="2">Rain</button></span></div>
+          <div class="gx-btns"><button type="button" class="gx-start" data-start aria-pressed="false">Start</button><button type="button" data-rev disabled>Rev</button><button type="button" data-lamp aria-pressed="false">Lights</button><button type="button" data-wire aria-pressed="false">Wireframe</button><span class="gx-view gx-moods" role="group" aria-label="View"><button type="button" data-view="q">3/4</button><button type="button" data-view="s">Side</button><button type="button" data-view="f">Front</button><button type="button" data-view="r">Rear</button><button type="button" data-view="t">Top</button></span><span class="gx-moods" role="group" aria-label="Room"><button type="button" data-mood="0">Studio</button><button type="button" data-mood="1">Dusk</button><button type="button" data-mood="2">Rain</button></span></div>
           <p class="gx-say" data-say role="status"></p>
         </div>
         <div class="gx-pics" data-pics hidden><button type="button" data-sl="-1" aria-label="Previous picture">&lsaquo;</button><span data-dots></span><button type="button" data-sl="1" aria-label="Next picture">&rsaquo;</button></div>
@@ -81,7 +81,9 @@
   <script src="script.js?v=aebaccfd"></script>
   <script src="garage-data.js?v=d69506fd" defer></script>
   <script src="car-sketch.js?v=d75be825" defer></script>
+  <script src="car-3d.js?v=9de90f36" defer></script>
   <script src="garage-gl.js?v=bf06320f" defer></script>
-  <script src="garage.js?v=300525f5" defer></script>
+  <script src="garage.js?v=aa08bd2f" defer></script>
+<script src="music.js?v=1cdef127" defer></script>
 </body>
 </html>
