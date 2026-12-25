@@ -4,7 +4,7 @@ A personal avionics workstation that runs in the browser: career, projects, gara
 
 | | |
 |---|---|
-| **Build** | 15.0, December 2026 |
+| **Build** | 16.0, December 2026 |
 | **Creator** | KSAN |
 | **Built with** | HTML, CSS, JavaScript, WebGL, Python |
 | **Runs on** | GitHub Pages, no server |

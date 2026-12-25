@@ -17,13 +17,13 @@
   <meta name="apple-mobile-web-app-title" content="KSAN">
   <script>try{if(sessionStorage.getItem('archive-auth')!=='1')location.replace('index.html');if(/[?&]embed=1/.test(location.search))document.documentElement.dataset.embed='1';var d=document.documentElement,L=localStorage,t=L.getItem('archive-theme'),s=JSON.parse(localStorage.getItem('ksan.settings')||'{}');if(L.getItem('ksan.v9')!=='2'){L.setItem('archive-theme',t='dark');L.setItem('ksan.v9','2')}d.dataset.theme=t==='light'?t:'dark';if(s.accent&&(s.v9||s.accent!=='orange'))d.dataset.accent=s.accent;if(s.v9&&s.wallpaper&&s.wallpaper!=='auto')d.dataset.wall=s.wallpaper;if(s.motion==='reduce')d.dataset.motion='reduce'}catch(e){}</script>
   <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=d5b4c870">
+  <link rel="stylesheet" href="style.css?v=10a74e23">
   <link rel="stylesheet" href="os.css?v=3cad9605">
   <link rel="stylesheet" href="term.css?v=2a821b4b">
   <link rel="stylesheet" href="os3.css?v=f1adf3b2">
   <link rel="stylesheet" href="crystal.css?v=e75cc79a">
   <link rel="stylesheet" href="flightdeck.css?v=3a7f3c09">
-  <link rel="stylesheet" href="pages.css?v=70b61259">
+  <link rel="stylesheet" href="pages.css?v=e8d0159d">
 <script src="motion.js?v=526de5ac"></script>
 </head>
 <body>
@@ -31,8 +31,9 @@
 
   <!-- ================= TOP BAR ================= -->
   <header class="topbar">
-    <a class="brand" href="home.html" aria-label="KSAN home"><span class="brand-mark" aria-hidden="true"></span><span class="brand-text">ksan</span></a>
-    <nav class="nav" aria-label="Main">
+    <a class="brand" href="home.html" aria-label="Back to the menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M12 3v18" /><circle cx="12" cy="12" r="3.2"/></svg><span class="brand-text">Menu</span></a>
+    <span class="tb-t">Tools</span>
+    <nav class="nav" aria-label="Main" hidden>
       <a class="nav-a" href="home.html">Home</a>
       <a class="nav-a" href="academics.html">Career</a>
       <a class="nav-a" href="garage.html">Garage</a>
@@ -41,14 +42,13 @@
       <a class="nav-a" href="app.html#tools" aria-current="page">Tools</a>
     </nav>
     <div class="tray">
-      <span class="tray-status"><span class="dot"></span>nominal</span>
+      
       <button class="icon-btn tray-search" type="button" data-search aria-label="Open command palette (Ctrl K)" title="Search · Ctrl K">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="kbd">Ctrl K</span>
       </button>
       <button class="icon-btn" type="button" data-bell aria-label="Notifications" aria-expanded="false" aria-controls="notif-panel" title="Notifications">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><b class="bell-n" data-bell-n hidden></b>
       </button>
-      <span data-clock></span>
       <button class="search-btn" type="button" data-goto aria-label="Go to… (Ctrl K)" title="Go to (Ctrl K)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>Go to…</span><kbd>Ctrl K</kbd>
       </button>
@@ -99,15 +99,14 @@
   </footer>
 
   <script src="store.js?v=4df4990b"></script>
-  <script src="script.js?v=aebaccfd"></script>
+  <script src="script.js?v=f7126aa8"></script>
   <script src="flightdeck.js?v=f8bd5e58" defer></script>
   <script src="ksan-config.js?v=14ee259c" defer></script>
   <script src="garage-data.js?v=d69506fd" defer></script>
   <script src="car-sketch.js?v=d75be825" defer></script>
   <script src="radar.js?v=885513e0" defer></script>
   <script src="os-data.js?v=0de86f4f" defer></script>
-  <script src="os.js?v=ec6a9304" defer></script>
+  <script src="os.js?v=220dcf14" defer></script>
   <script src="terminal.js?v=22e001ae" defer></script>
-<script src="music.js?v=1cdef127" defer></script>
 </body>
 </html>

@@ -592,3 +592,5 @@ body.lobby .kc-tabs { visibility: hidden; } body.lobby main { max-width: none; p
 .booted .bd-b { animation: bd-in .5s calc(var(--i) * 70ms) cubic-bezier(.2,.9,.25,1) backwards; } @keyframes bd-in { from { transform: translateX(60vw); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .bd-b, .bd-in { transition: none; } .booted .bd-b { animation: none; } }
 /* v10 phone */ @media (max-width: 760px) { body.lobby .kc-tabs { display: none; } }
+
+.kc-top { display: flex; align-items: center; gap: 12px; height: 42px; min-height: 42px; padding: 0 12px 0 8px; } .kc-top .kc-brand { display: flex; align-items: center; gap: 8px; padding: 0 12px 0 8px; font: 500 14.5px system-ui, sans-serif; letter-spacing: 0; text-transform: none; } .kc-top .kc-brand svg { width: 19px; height: 19px; fill: none; stroke: #ff6a26; stroke-width: 1.9; stroke-linecap: round; } .kc-top .kc-site { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 14.5px; } .kc-top .kc-site a { padding: 0; } .kc-top .kc-site b { font-weight: 500; opacity: .75; } .kc-top .kc-site > *::before { content: "/"; margin-right: 12px; opacity: .5; }

@@ -19,9 +19,6 @@ WHAT TO EDIT
                                            it run src/radar_pdf.py to rebuild the document
   Resume                Career > Resume > Edit (this browser), or resumeSeed in src/academics.js
 
-  Music                 replace music-1.mp3 and music-2.mp3 (25 MB each at most). Volume and
-                        the list are at the top of src/music.js. The button turns it off
-
   This site is public. Never put your name, address, phone or email in it.
 
 WHERE YOUR DATA LIVES
@@ -74,6 +71,10 @@ CHANGING THE CODE
     Sign-in              src/entrance.js, src/css/entrance.css
     3D cars, wheels      CARS and RIMS in src/car-3d.js, in millimetres. Flat drawings used by
                          KSAN OS and very old browsers are in src/car-sketch.js
+    Stages, gearboxes    maps() and BOX in src/garage.js
+    Strip pictures       src/tools/car_thumbs.py, after changing a car
+    Menu                 M and P (icons) in src/home.js
+    Sign-in signal       the last block of src/entrance.js, encoded
     Log                  src/journal.js, src/css/journal.css
     Tools page groups    GROUPS in src/os.16.js
     Assistant            src/os.17.js

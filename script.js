@@ -220,6 +220,9 @@
   document.addEventListener('click', function (e) { if (!e.target.closest('.nav-g')) closeNav(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeNav(); });
 
+  /* ---- remember where you were, for Continue on the menu ---- */
+  if (document.querySelector('.tb-t') && !/home\.html/.test(location.pathname) && window.top === window.self) addEventListener('pagehide', function () { try { localStorage.setItem('ksan.last', JSON.stringify({ t: document.querySelector('.tb-t').textContent.trim(), h: location.pathname.split('/').pop() + location.hash })); } catch (e) {} });
+
   /* ---- Go to… palette (Ctrl K, /, or the search button): every page and a few actions ---- */
   var PAGES = [];
   document.querySelectorAll('.nav a').forEach(function (a) { var h = a.getAttribute('href'), b = a.querySelector('b'); PAGES.push({ t: (b || a).textContent.trim(), d: (a.querySelector('small') || {}).textContent || '', h: h, g: (a.closest('.nav-g') ? a.closest('.nav-g').querySelector('button').textContent.trim() : '') }); });
